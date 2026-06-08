@@ -3,12 +3,15 @@ import { useNavigate } from 'react-router-dom'
 import { useSeasonalVegetables } from '@/hooks/useSeasonalVegetables'
 import { useFavorites } from '@/hooks/useFavorites'
 import { useShoppingList } from '@/hooks/useShoppingList'
+import { useRecentViewed } from '@/hooks/useRecentViewed'
 import CategoryFilter from '@/components/browse/CategoryFilter'
 import MonthSelector from '@/components/home/MonthSelector'
 import RegionSelector from '@/components/home/RegionSelector'
 import VegetableGrid from '@/components/browse/VegetableGrid'
+import RecentViewedList from '@/components/browse/RecentViewedList'
 import { Search } from 'lucide-react'
 import { searchVegetables } from '@/utils/filterUtils'
+import vegetables from '@/data/vegetables'
 
 export default function Browse() {
   const navigate = useNavigate()
@@ -26,6 +29,7 @@ export default function Browse() {
 
   const { loved, wantToTry, toggleLoved, toggleWantToTry } = useFavorites()
   const { items, addItem } = useShoppingList()
+  const { recentViewed, clearAll } = useRecentViewed()
 
   const shoppingListIds = useMemo(() => items.map(item => item.vegetableId), [items])
 
@@ -85,6 +89,19 @@ export default function Browse() {
             </p>
           </div>
         </div>
+
+        <RecentViewedList
+          recentViewed={recentViewed}
+          vegetables={vegetables}
+          lovedIds={loved}
+          wantToTryIds={wantToTry}
+          shoppingListIds={shoppingListIds}
+          onToggleLoved={toggleLoved}
+          onToggleWantToTry={toggleWantToTry}
+          onAddToShoppingList={addItem}
+          onViewDetail={handleViewDetail}
+          onClear={clearAll}
+        />
 
         <VegetableGrid
           vegetables={filteredVegetables}

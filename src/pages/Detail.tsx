@@ -1,7 +1,8 @@
-import React from 'react'
+import React, { useEffect } from 'react'
 import { useParams, useNavigate } from 'react-router-dom'
 import useFavorites from '@/hooks/useFavorites'
 import useShoppingList from '@/hooks/useShoppingList'
+import useRecentViewed from '@/hooks/useRecentViewed'
 import VegetableDetail from '@/components/detail/VegetableDetail'
 import VegetableCard from '@/components/home/VegetableCard'
 import vegetables from '@/data/vegetables'
@@ -14,8 +15,15 @@ export default function Detail() {
   const navigate = useNavigate()
   const { toggleLoved, toggleWantToTry, isLoved, isWantToTry } = useFavorites()
   const { addItem, isInList } = useShoppingList()
+  const { addViewed } = useRecentViewed()
 
   const vegetable = id ? getVegetableById(vegetables, id) : undefined
+
+  useEffect(() => {
+    if (vegetable) {
+      addViewed(vegetable.id)
+    }
+  }, [vegetable, addViewed])
 
   if (!vegetable) {
     return (

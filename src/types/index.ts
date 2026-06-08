@@ -44,6 +44,11 @@ export interface AppState {
   selectedCategory: VegetableCategory | 'all';
 }
 
+export interface RecentViewedItem {
+  vegetableId: string;
+  viewedAt: number;
+}
+
 export const categoryNames: Record<VegetableCategory | 'all', string> = {
   all: '全部',
   leaf: '叶菜类',
